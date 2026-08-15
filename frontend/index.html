@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SiliconVision | Semiconductor Image Restoration
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ================================================= -->
+    <!-- Header                                            -->
+    <!-- ================================================= -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="logo">
+                SV
+            </div>
+
+            <div>
+
+                <h1>
+                    SiliconVision
+                </h1>
+
+                <p>
+                    AI-Based Semiconductor Image Restoration
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            AI ENGINE READY
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================================= -->
+    <!-- Main                                               -->
+    <!-- ================================================= -->
+
+    <main class="container">
+
+
+        <!-- ================================================= -->
+        <!-- Hero                                               -->
+        <!-- ================================================= -->
+
+        <section class="hero">
+
+            <div>
+
+                <span class="eyebrow">
+                    KLA HACKATHON PROTOTYPE
+                </span>
+
+                <h2>
+                    Restore degraded
+                    <span>
+                        semiconductor inspection images.
+                    </span>
+                </h2>
+
+                <p>
+                    SiliconVision uses a lightweight
+                    PyTorch U-Net restoration model to
+                    recover image quality while preserving
+                    important inspection structures.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Mode Selector                                      -->
+        <!-- ================================================= -->
+
+        <section class="mode-section">
+
+            <div class="mode-selector">
+
+                <button
+                    id="restore-mode"
+                    class="mode-button active"
+                    type="button"
+                >
+
+                    <span class="mode-icon">
+                        🚀
+                    </span>
+
+                    <span>
+
+                        <strong>
+                            Restoration Mode
+                        </strong>
+
+                        <small>
+                            Restore an inspection image
+                        </small>
+
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="evaluate-mode"
+                    class="mode-button"
+                    type="button"
+                >
+
+                    <span class="mode-icon">
+                        🔬
+                    </span>
+
+                    <span>
+
+                        <strong>
+                            Evaluation Mode
+                        </strong>
+
+                        <small>
+                            Measure restoration quality
+                        </small>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- RESTORATION MODE                                  -->
+        <!-- ================================================= -->
+
+        <section
+            id="restore-section"
+            class="mode-content"
+        >
+
+            <div class="mode-description">
+
+                <span class="eyebrow">
+                    RESTORATION
+                </span>
+
+                <h3>
+                    Restore a degraded inspection image
+                </h3>
+
+                <p>
+                    Upload a degraded semiconductor inspection
+                    image and SiliconVision will restore it using
+                    the trained PyTorch model.
+                </p>
+
+            </div>
+
+
+            <div
+                id="drop-zone"
+                class="drop-zone"
+            >
+
+                <div class="upload-icon">
+                    ↑
+                </div>
+
+                <h3>
+                    Upload inspection image
+                </h3>
+
+                <p>
+                    Drag & drop an image here
+                    or browse your files
+                </p>
+
+                <label
+                    for="file-input"
+                    class="browse-button"
+                >
+                    Browse Image
+                </label>
+
+                <input
+                    id="file-input"
+                    type="file"
+                    accept="image/*"
+                    hidden
+                >
+
+                <p class="file-note">
+                    JPG, JPEG, PNG
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- EVALUATION MODE                                   -->
+        <!-- ================================================= -->
+
+        <section
+            id="evaluation-section"
+            class="mode-content hidden"
+        >
+
+            <div class="mode-description">
+
+                <span class="eyebrow">
+                    SCIENTIFIC EVALUATION
+                </span>
+
+                <h3>
+                    Evaluate restoration quality
+                </h3>
+
+                <p>
+                    Upload a degraded image and its clean
+                    ground-truth reference. SiliconVision will
+                    calculate PSNR, SSIM and LPIPS.
+                </p>
+
+            </div>
+
+
+            <div class="evaluation-upload-grid">
+
+
+                <!-- Degraded -->
+
+                <div class="upload-card">
+
+                    <div class="upload-card-header">
+
+                        <span class="upload-number">
+                            01
+                        </span>
+
+                        <div>
+
+                            <h4>
+                                Degraded Image
+                            </h4>
+
+                            <p>
+                                Input to the AI model
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <label
+                        for="degraded-file-input"
+                        class="mini-upload"
+                    >
+
+                        <span>
+                            +
+                        </span>
+
+                        <strong>
+                            Choose degraded image
+                        </strong>
+
+                        <small>
+                            JPG, JPEG, PNG
+                        </small>
+
+                    </label>
+
+
+                    <input
+                        id="degraded-file-input"
+                        type="file"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <div
+                        id="degraded-file-name"
+                        class="selected-file"
+                    >
+                        No image selected
+                    </div>
+
+                </div>
+
+
+                <!-- Clean -->
+
+                <div class="upload-card">
+
+                    <div class="upload-card-header">
+
+                        <span class="upload-number">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h4>
+                                Clean Reference
+                            </h4>
+
+                            <p>
+                                Ground-truth image
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <label
+                        for="clean-file-input"
+                        class="mini-upload"
+                    >
+
+                        <span>
+                            +
+                        </span>
+
+                        <strong>
+                            Choose clean image
+                        </strong>
+
+                        <small>
+                            JPG, JPEG, PNG
+                        </small>
+
+                    </label>
+
+
+                    <input
+                        id="clean-file-input"
+                        type="file"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <div
+                        id="clean-file-name"
+                        class="selected-file"
+                    >
+                        No image selected
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="evaluate-button"
+                class="evaluate-button"
+                type="button"
+            >
+
+                Run AI Evaluation
+
+            </button>
+
+
+            <p class="evaluation-note">
+
+                The clean image is used only as a
+                ground-truth reference for calculating
+                quality metrics.
+
+            </p>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Loading                                            -->
+        <!-- ================================================= -->
+
+        <section
+            id="loading"
+            class="loading hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <p id="loading-text">
+                SiliconVision is restoring your image...
+            </p>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- Results                                            -->
+        <!-- ================================================= -->
+
+        <section
+            id="results"
+            class="results hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        RESTORATION RESULT
+                    </span>
+
+                    <h3>
+                        Before & After
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="image-grid">
+
+                <div class="image-card">
+
+                    <div class="image-label">
+                        DEGRADED INPUT
+                    </div>
+
+                    <img
+                        id="input-preview"
+                        alt="Degraded inspection image"
+                    >
+
+                </div>
+
+
+                <div class="image-card restored-card">
+
+                    <div class="image-label">
+                        AI RESTORED
+                    </div>
+
+                    <img
+                        id="restored-preview"
+                        alt="Restored inspection image"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- Metrics                                            -->
+            <!-- ================================================= -->
+
+            <div class="metrics">
+
+                <div class="metric-card">
+
+                    <span>
+                        PSNR
+                    </span>
+
+                    <strong id="psnr">
+                        —
+                    </strong>
+
+                    <small>
+                        Higher is better
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span>
+                        SSIM
+                    </span>
+
+                    <strong id="ssim">
+                        —
+                    </strong>
+
+                    <small>
+                        Higher is better
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span>
+                        LPIPS
+                    </span>
+
+                    <strong id="lpips">
+                        —
+                    </strong>
+
+                    <small>
+                        Lower is better
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span>
+                        INFERENCE
+                    </span>
+
+                    <strong id="inference">
+                        —
+                    </strong>
+
+                    <small>
+                        Model execution
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- Improvement                                       -->
+            <!-- ================================================= -->
+
+            <div
+                id="improvement-box"
+                class="improvement-box hidden"
+            >
+
+                <div>
+
+                    <span>
+                        PSNR CHANGE
+                    </span>
+
+                    <strong id="psnr-improvement">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        SSIM CHANGE
+                    </span>
+
+                    <strong id="ssim-improvement">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        LPIPS CHANGE
+                    </span>
+
+                    <strong id="lpips-improvement">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="metric-note"
+                class="metric-note"
+            >
+
+                <strong>
+                    Reference-based metrics
+                </strong>
+
+                require a clean ground-truth image.
+
+            </div>
+               <a
+    id="download-button"
+    class="download-button"
+    href="#"
+    download="siliconvision_restored.png"
+>
+    ↓ Download Restored Image
+</a>
+
+<button
+    id="new-image"
+    class="new-image-button"
+>
+    Start Another Analysis
+</button>
+
+        </section>
+
+<!-- ============================================================
+     HOW SILICONVISION WORKS
+     ============================================================ -->
+
+<section class="how-it-works">
+
+    <div class="section-heading">
+
+        <div>
+            <div class="eyebrow">
+                AI PIPELINE
+            </div>
+
+            <h2>
+                How SiliconVision works
+            </h2>
+
+            <p>
+                A lightweight deep-learning pipeline restores
+                degraded semiconductor inspection images while
+                preserving important visual structures.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="pipeline-grid">
+
+        <!-- STEP 01 -->
+
+        <div class="pipeline-card">
+
+            <div class="pipeline-number">
+                01
+            </div>
+
+            <div class="pipeline-icon">
+                📷
+            </div>
+
+            <h3>
+                Degraded Image
+            </h3>
+
+            <p>
+                A degraded inspection image is provided
+                as the input to the restoration model.
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-arrow">
+            →
+        </div>
+
+
+        <!-- STEP 02 -->
+
+        <div class="pipeline-card">
+
+            <div class="pipeline-number">
+                02
+            </div>
+
+            <div class="pipeline-icon">
+                🧠
+            </div>
+
+            <h3>
+                U-Net Restoration
+            </h3>
+
+            <p>
+                A trained PyTorch U-Net learns to recover
+                image details from degraded inputs.
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-arrow">
+            →
+        </div>
+
+
+        <!-- STEP 03 -->
+
+        <div class="pipeline-card">
+
+            <div class="pipeline-number">
+                03
+            </div>
+
+            <div class="pipeline-icon">
+                ✨
+            </div>
+
+            <h3>
+                Restored Image
+            </h3>
+
+            <p>
+                The model generates a cleaner image while
+                preserving important inspection structures.
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-arrow">
+            →
+        </div>
+
+
+        <!-- STEP 04 -->
+
+        <div class="pipeline-card">
+
+            <div class="pipeline-number">
+                04
+            </div>
+
+            <div class="pipeline-icon">
+                📊
+            </div>
+
+            <h3>
+                Quality Evaluation
+            </h3>
+
+            <p>
+                PSNR, SSIM and LPIPS quantify restoration
+                quality against a clean reference.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="technical-strip">
+
+        <div>
+            <span>MODEL</span>
+            <strong>PyTorch U-Net</strong>
+        </div>
+
+        <div>
+            <span>INPUT</span>
+            <strong>256 × 256</strong>
+        </div>
+
+        <div>
+            <span>ACCELERATION</span>
+            <strong>CUDA / RTX 4050</strong>
+        </div>
+
+        <div>
+            <span>BEST VALIDATION PSNR</span>
+            <strong>23.49 dB</strong>
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- ================================================= -->
+    <!-- Footer                                             -->
+    <!-- ================================================= -->
+
+    <footer>
+
+        SiliconVision · AI-Based Image Restoration
+        for Semiconductor Inspection
+
+    </footer>
+
+
+    <script
+        src="script.js"
+    ></script>
+
+</body>
+
+</html>
